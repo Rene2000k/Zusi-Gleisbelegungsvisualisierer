@@ -1,4 +1,4 @@
-﻿using Gleisbelegungsvisualisierer.Model;
+using Gleisbelegungsvisualisierer.Model;
 using System;
 using System.Collections.Generic;
 using System.Windows.Controls;

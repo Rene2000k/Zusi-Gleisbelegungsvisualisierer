@@ -1,4 +1,4 @@
-﻿using Gleisbelegungsvisualisierer.Model;
+using Gleisbelegungsvisualisierer.Model;
 using Gleisbelegungsvisualisierer.VisualisationElements;
 using System;
 using System.Collections.Generic;
@@ -71,6 +71,15 @@ namespace Gleisbelegungsvisualisierer
             }
         }
 
+        public void RefreshCurrentVisualisation()
+        {
+            if (lastAnalyzedOperatingSite != null)
+            {
+                ResetVisualLayoutState(lastAnalyzedOperatingSite);
+                GenerateVisualisation(lastAnalyzedOperatingSite);
+            }
+        }
+
         public void GenerateVisualisation(OperatingSite operatingSite)
         {
             ContentPanel.Children.Clear();
@@ -98,5 +107,18 @@ namespace Gleisbelegungsvisualisierer
         }
 
         private ZusiController ZusiController { get; }
+
+        private static void ResetVisualLayoutState(OperatingSite operatingSite)
+        {
+            foreach (Track track in operatingSite.Tracks)
+            {
+                foreach (TrackOccupation occupation in track.TrackOccupations)
+                {
+                    occupation.HorizontalPositionOnCanvas = -1;
+                    occupation.ElementOnCanvas = null;
+                }
+            }
+        }
+
     }
 }

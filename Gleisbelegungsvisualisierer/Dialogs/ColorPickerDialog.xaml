@@ -1,0 +1,134 @@
+<Window x:Class="Gleisbelegungsvisualisierer.Dialogs.ColorPickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Farbe auswählen"
+        Width="420" Height="360"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#FAFAFA">
+    <Window.Resources>
+        <Style x:Key="SwatchButton" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#BDBDBD"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#2196F3"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Farbe auswählen"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="#212121"
+                   Margin="0,0,0,16"/>
+
+        <!-- Swatch palette -->
+        <Border Grid.Row="1"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="6"
+                Background="White">
+            <WrapPanel>
+                <!-- Row 1: warm/cool hues -->
+                <Button Style="{StaticResource SwatchButton}" Background="#F44336" Tag="#F44336" Click="SwatchButton_Click" ToolTip="#F44336"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#E91E63" Tag="#E91E63" Click="SwatchButton_Click" ToolTip="#E91E63"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#9C27B0" Tag="#9C27B0" Click="SwatchButton_Click" ToolTip="#9C27B0"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#673AB7" Tag="#673AB7" Click="SwatchButton_Click" ToolTip="#673AB7"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#3F51B5" Tag="#3F51B5" Click="SwatchButton_Click" ToolTip="#3F51B5"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#2196F3" Tag="#2196F3" Click="SwatchButton_Click" ToolTip="#2196F3"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#03A9F4" Tag="#03A9F4" Click="SwatchButton_Click" ToolTip="#03A9F4"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#00BCD4" Tag="#00BCD4" Click="SwatchButton_Click" ToolTip="#00BCD4"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#009688" Tag="#009688" Click="SwatchButton_Click" ToolTip="#009688"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#4CAF50" Tag="#4CAF50" Click="SwatchButton_Click" ToolTip="#4CAF50"/>
+                <!-- Row 2: greens/yellows/earth/neutrals -->
+                <Button Style="{StaticResource SwatchButton}" Background="#8BC34A" Tag="#8BC34A" Click="SwatchButton_Click" ToolTip="#8BC34A"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#CDDC39" Tag="#CDDC39" Click="SwatchButton_Click" ToolTip="#CDDC39"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#FFEB3B" Tag="#FFEB3B" Click="SwatchButton_Click" ToolTip="#FFEB3B"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#FFC107" Tag="#FFC107" Click="SwatchButton_Click" ToolTip="#FFC107"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#FF9800" Tag="#FF9800" Click="SwatchButton_Click" ToolTip="#FF9800"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#FF5722" Tag="#FF5722" Click="SwatchButton_Click" ToolTip="#FF5722"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#795548" Tag="#795548" Click="SwatchButton_Click" ToolTip="#795548"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#9E9E9E" Tag="#9E9E9E" Click="SwatchButton_Click" ToolTip="#9E9E9E"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#607D8B" Tag="#607D8B" Click="SwatchButton_Click" ToolTip="#607D8B"/>
+                <Button Style="{StaticResource SwatchButton}" Background="#212121" Tag="#212121" Click="SwatchButton_Click" ToolTip="#212121"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Hex input + preview -->
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="PreviewBorder"
+                    Grid.Column="0"
+                    Width="36" Height="36"
+                    BorderBrush="#BDBDBD" BorderThickness="1"
+                    CornerRadius="4"
+                    Margin="0,0,10,0"/>
+
+            <TextBox x:Name="TxtHex"
+                     Grid.Column="1"
+                     Style="{StaticResource ModernTextBox}"
+                     MaxLength="7"
+                     FontSize="14"
+                     VerticalAlignment="Center"
+                     TextChanged="TxtHex_TextChanged"/>
+
+            <Button Grid.Column="2"
+                    Content="Anwenden"
+                    Style="{StaticResource ModernButton}"
+                    Margin="10,0,0,0"
+                    Click="BtnApplyHex_Click"/>
+        </Grid>
+
+        <!-- OK / Cancel -->
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,16,0,0">
+            <Button Content="OK"
+                    Style="{StaticResource ModernButton}"
+                    Width="70"
+                    Margin="0,0,8,0"
+                    IsDefault="True"
+                    Click="BtnOk_Click"/>
+            <Button Content="Abbrechen"
+                    Style="{StaticResource ModernButton}"
+                    IsCancel="True"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

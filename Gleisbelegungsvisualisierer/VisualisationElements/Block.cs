@@ -1,4 +1,4 @@
-﻿using Gleisbelegungsvisualisierer.Model;
+using Gleisbelegungsvisualisierer.Model;
 using Gleisbelegungsvisualisierer.XML_Structure;
 using System;
 using System.Windows;
@@ -30,23 +30,7 @@ namespace Gleisbelegungsvisualisierer.VisualisationElements
         }
 
         private static Color GetColorForTrainType(XMLTrain train)
-        {
-            switch (train.TrainType)
-            {
-                case "ICE":
-                    return Colors.Red;
-                case "IC":
-                    return Colors.Orange;
-                case "IR":
-                    return Colors.LightBlue;
-                case "RE":
-                    return Colors.LightGreen;
-                case "RB":
-                    return Colors.Yellow;
-                default:
-                    return Colors.LightGray;
-            }
-        }
+            => Model.TrainColorPalette.ResolveColor(train?.TrainType);
 
         private void ColorBorder(TrackOccupation trackOccupation)
         {
