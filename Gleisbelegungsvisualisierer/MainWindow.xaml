@@ -19,6 +19,8 @@
             </TabItem>
             <TabItem Name="VisualisationTab" Header="Visualisierung">
             </TabItem>
+            <TabItem Name="TrainColorConfigurationTab" Header="Zugfarben">
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>

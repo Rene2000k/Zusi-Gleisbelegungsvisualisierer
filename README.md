@@ -49,3 +49,24 @@ Im Visualisierungs-Tab sieht man die eigentliche Übersicht der Gleisbelegungen.
 ![visualisation-conflict](docs/visualisation-conflict.png)
 
 Konflikte in der Belegung werden durch das Nebeneinanderstellen der betroffenden Züge dargestellt.
+
+### Zugfarben
+
+Im Zugfarben-Tab können die Farben für verschiedene Zugtypen konfiguriert werden.
+
+1. Zugtypen und Farben
+    **a.** Liste der konfigurierten Zugtypen mit ihren aktuellen Farben.
+    **b.** Farbvorschau für jeden Zugtyp.
+    **c.** Button zum Ändern der Farbe für den jeweiligen Zugtyp.
+2. Verwaltung
+    **a.** Hinzufügen eines neuen Zugtyps mit Standardfarbe (Grau).
+    **b.** Löschen des ausgewählten Zugtyps.
+
+Die konfigurierten Farben werden automatisch in der Visualisierung verwendet. Standardmäßig sind folgende Zugtypen vorkonfiguriert:
+- ICE: Rot
+- IC: Orange  
+- IR: Hellblau
+- RE: Hellgrün
+- RB: Gelb
+
+Zugtypen, die nicht konfiguriert sind, werden in der Visualisierung in Grau dargestellt.

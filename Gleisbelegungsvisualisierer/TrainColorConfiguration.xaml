@@ -1,0 +1,82 @@
+<UserControl x:Class="Gleisbelegungsvisualisierer.TrainColorConfiguration"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Gleisbelegungsvisualisierer"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600">
+    <Grid Background="#FAFAFA" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Label Grid.Row="0" Style="{StaticResource HeaderLabel}"
+               Content="Zugfarben konfigurieren" FontSize="24" Margin="0,0,0,20"/>
+
+        <!-- Train Color List -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Style="{StaticResource HeaderLabel}"
+                   Content="Zugtypen und ihre Farben:" FontSize="18" Margin="0,0,0,10"/>
+
+            <ListView Name="ListViewTrainColors" Grid.Row="1" 
+                      Style="{StaticResource ModernListView}"
+                      Grid.IsSharedSizeScope="True"
+                      SelectionMode="Single" 
+                      SelectionChanged="ListViewTrainColors_SelectionChanged"
+                      FontSize="16">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="TrainTypeColumn"/>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="ColorColumn"/>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="ActionColumn"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBlock Grid.Column="0" Text="{Binding TrainType}"
+                                       VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            
+                            <Border Grid.Column="1" Style="{StaticResource ColorPreviewBorder}"
+                                    Background="{Binding ColorHex, Converter={StaticResource ColorHexToBrushConverter}}" Margin="10,0"/>
+                            
+                            <Button Grid.Column="2" Content="Farbe ändern" 
+                                    Style="{StaticResource ModernButton}"
+                                    Click="ButtonChangeColor_Click" 
+                                    Tag="{Binding}"
+                                    Margin="10,0,0,0"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <!-- Bottom Controls -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Name="ButtonAddTrainType"
+                    Style="{StaticResource ModernButton}"
+                    Click="ButtonAddTrainType_Click"
+                    Content="Neuen Zugtyp hinzufügen"
+                    Margin="0,0,10,0"
+                    FontSize="20"/>
+            <Button Name="ButtonDeleteTrainType"
+                    Style="{StaticResource ModernButton}"
+                    Click="ButtonDeleteTrainType_Click"
+                    Content="Zugtyp löschen"
+                    FontSize="20"/>
+        </StackPanel>
+    </Grid>
+</UserControl> 

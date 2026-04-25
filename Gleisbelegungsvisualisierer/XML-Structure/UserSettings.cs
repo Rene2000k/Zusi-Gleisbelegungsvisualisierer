@@ -1,4 +1,4 @@
-﻿using Gleisbelegungsvisualisierer.Model;
+using Gleisbelegungsvisualisierer.Model;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
@@ -6,20 +6,30 @@ namespace Gleisbelegungsvisualisierer.XML_Structure
 {
     [XmlRoot("UserSettings")]
     [XmlInclude(typeof(OperatingSite))]
+    [XmlInclude(typeof(Model.TrainColorConfiguration))]
     public class UserSettings
     {
         [XmlElement(ElementName = "OperatingSite")]
-        public List<OperatingSite> OperatingSites;
+        public List<OperatingSite> OperatingSites { get; set; }
 
-        public List<string> PathsToTimetableFolder;
+        [XmlArray(ElementName = "PathsToTimetableFolder")]
+        [XmlArrayItem(ElementName = "string")]
+        public List<string> PathsToTimetableFolder { get; set; }
 
-        public UserSettings(List<OperatingSite> operatingSites, List<string> pathsToTimetableFolder)
+        [XmlElement(ElementName = "TrainColorConfiguration")]
+        public List<Model.TrainColorConfiguration> TrainColorConfigurations { get; set; }
+
+        public UserSettings(List<OperatingSite> operatingSites, List<string> pathsToTimetableFolder, List<Model.TrainColorConfiguration> trainColorConfigurations = null)
         {
             OperatingSites = operatingSites;
             PathsToTimetableFolder = pathsToTimetableFolder;
+            TrainColorConfigurations = trainColorConfigurations ?? GetDefaultTrainColorConfigurations();
         }
 
-        //For XML-Serailization
+        private List<Model.TrainColorConfiguration> GetDefaultTrainColorConfigurations()
+            => Model.TrainColorPalette.CreateDefaultConfigurations();
+
+        // For XML serialization
         private UserSettings() { }
     }
 }
